@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The m = 0 branch returns zero, and the first two source terms are x and x^3/2!.",
+      "clause": "inner-series",
+      "conclusion": "The coefficientwise finsum is precisely the inner series whose positive-index term has exponent m*(m+1)/2.",
+      "definitions": "The natural quotient m*(m+1)/2 is exact because one of the consecutive factors is even. The monomial weight is 1/(m!) in the rationals.",
+      "dependencies": "The Lean definition uses PowerSeries.mk, coeff, monomial and the coefficientwise finsum to implement the series fixed by NAME.",
+      "hypotheses": "NAME gives positive integer m and a rational reciprocal factorial, so every denominator is defined.",
+      "nonvacuity": "For m at least one the triangular exponent is at least m, so each fixed degree has finite summand support. The term at m = 1 contributes at degree one.",
+      "quantifiers": "For every coefficient degree n the natural summation index m contributes only when m is positive.",
+      "scope_and_credit": "Paul D. Hanna’s OEIS NAME fixes the inner series for A226839. The audited definition uses exactly that exponent and denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term of exp is one and constantCoeff H is zero, yielding A(0) = 1 in the formal sense.",
+      "clause": "formal-exponential",
+      "conclusion": "The target defines the actual source generating function through formal substitution of H into exp.",
+      "definitions": "Substituting H into the rational PowerSeries.exp realizes the defining A(x) = exp(H(x)) from NAME.",
+      "dependencies": "The definition of A depends on a226839Inner and Mathlib’s rational PowerSeries.exp and subst.",
+      "hypotheses": "H has zero constant coefficient, which provides the formal composition condition in rational power series.",
+      "nonvacuity": "Because H starts in positive degree, only finitely many powers of H can contribute to a fixed coefficient of exp(H).",
+      "quantifiers": "A is a single formal power series uniquely determined by H, so it applies uniformly at all coefficient indices.",
+      "scope_and_credit": "The outer operation is the formal exponential in Hanna’s NAME and EXAMPLE. No analytic evaluation is required.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case m = 0 is discarded by the if expression. At m = 1 the monomial x still has zero degree-zero coefficient.",
+      "clause": "zero-constant",
+      "conclusion": "The target definition of H has zero constant coefficient, which matches the frozen assumption text.",
+      "definitions": "For m > 0 the monomial degree m*(m+1)/2 is positive, so its degree-zero coefficient vanishes.",
+      "dependencies": "The reasoning comes from the strictly positive triangular degrees in a226839Triangular and the monomial coefficient at degree zero.",
+      "hypotheses": "The zero constant term is forced by the specified positive terms of H and supplies the formal exponential condition.",
+      "nonvacuity": "The zero-constant property concerns the fixed nonzero inner series with linear coefficient one.",
+      "quantifiers": "At coefficient index zero, each summand indexed by a natural m is zero, including the explicit m = 0 branch.",
+      "scope_and_credit": "The frozen assumption makes explicit a consequence of the source NAME definition. Hanna’s congruence imposes no additional hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the factor is 0! = 1. At n = 3 the source example shows 4*x^3/3!, so the normalized value is four.",
+      "clause": "factorial-normalization",
+      "conclusion": "The normalized term on the left of the equality is exactly the source sequence value a(n) shown by EXAMPLE and PROG.",
+      "definitions": "Lean coeff n a226839EGF means [x^n]A(x), and casting Nat.factorial into ℚ gives the rational normalization factor.",
+      "dependencies": "EXAMPLE and the PARI formula n!*polcoeff determine the convention implemented by factorial and coeff in Lean.",
+      "hypotheses": "The rational series A is fixed by the displayed definition. The factorial factor is defined for every natural index.",
+      "nonvacuity": "The normalization distinguishes the actual sequence from ordinary coefficients, as the source degree-three example demonstrates.",
+      "quantifiers": "Each coefficient at natural degree n is multiplied by its own factorial n!, with the degree allowed to be zero.",
+      "scope_and_credit": "The normalization is Hanna’s A226839 convention. Integrality of the normalized coefficients belongs to the conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included by ℕ and OFFSET starts at zero. There A has constant term one and the equality admits k = 0.",
+      "clause": "all-index-congruence",
+      "conclusion": "The positive equality asserts the requested integrality and residue simultaneously for every normalized coefficient.",
+      "definitions": "The right-hand side takes the rational image of 1 + 3k for an integer k, exactly the residue-one integer class modulo three.",
+      "dependencies": "The quantified equality uses only the defined rational series, rational coercions of n! and k, and integer residue interpretation.",
+      "hypotheses": "There is no upper bound or extra premise on n. The reported verification through n = 1024 is part of the source history.",
+      "nonvacuity": "The proposition applies unconditionally at each degree, including degrees greater than 1024, with a genuine integer witness.",
+      "quantifiers": "The universal binder ranges over all natural n starting at zero. The existential integer k may depend on the chosen n.",
+      "scope_and_credit": "Hanna posed the all-index conjecture in FORMULA. TrureTuring later supplied the fixed result as a positive proof of that complete assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "000135faea02a572bf4605bbf970f9419f316e4f29074497ab6c65f7009250d9",
+  "repository": "lean4human/L4H-20261210-111058-9304-hanna-a226839-triangular-egf-mod-three",
+  "reviewer_operation": "site-review-W5Gejp9PUlzY0gDu5B32qW8HPo8C-E86f950dFo-ego",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A226839 NAME and EXAMPLE fix the inner triangular exponent, its reciprocal factorial weight, and the outer exponential. The positive summation indices force a zero constant term, as stated explicitly in the frozen README. The EXAMPLE and PROG identify a(n) with the coefficient multiplied by n!, and OFFSET and FORMULA explicitly include zero. The FORMULA line asks one positive all-index congruence, expressed exactly by the integer witness in the frozen target. The reported finite check is source context. The explicit A226838 cross-reference gives a distinct series and modulus and has its own permanent problem number.",
+  "source_digest": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the ring $\\mathbb Q[[x]]$ of rational formal power series, define\n$$\nH(x)=\\sum_{m\\ge 1}\\frac{x^{m(m+1)/2}}{m!},",
+      "id": "inner-series",
+      "lean_fragment": "def a226839Triangular (m : ℕ) : ℕ := m * (m + 1) / 2\n\n/-- The formal sum of the inner monomials with weight 1 / m! for m > 0. -/\nnoncomputable def a226839Inner : PowerSeries ℚ := PowerSeries.mk fun n =>\n  ∑ᶠ m : ℕ, if 0 < m then\n    coeff n (monomial (a226839Triangular m) (1 / (m.factorial : ℚ))) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad A(x)=\\exp(H(x)).",
+      "id": "formal-exponential",
+      "lean_fragment": "noncomputable def a226839EGF : PowerSeries ℚ := (PowerSeries.exp ℚ).subst a226839Inner",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent series $H$ has zero constant coefficient, so its formal exponential is defined.",
+      "id": "zero-constant",
+      "lean_fragment": "noncomputable def a226839Inner : PowerSeries ℚ := PowerSeries.mk fun n =>\n  ∑ᶠ m : ℕ, if 0 < m then\n    coeff n (monomial (a226839Triangular m) (1 / (m.factorial : ℚ))) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)=n![x^n]A(x)$.",
+      "id": "factorial-normalization",
+      "lean_fragment": "(n.factorial : ℚ) * coeff n a226839EGF",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 0$, including zero, $a(n)$ is an integer congruent to $1$ modulo $3$. That is, for every $n\\in\\mathbb N$, show that there is a $k\\in\\mathbb Z$ for which the following equality holds in $\\mathbb Q$.\n$$\nn![x^n]A(x)=1+3k.\n$$",
+      "id": "all-index-congruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℤ,\n    (n.factorial : ℚ) * coeff n a226839EGF = 1 + 3 * (k : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-887dee69daa87d47761eb5020506550fe0b76096",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses simultaneous integrality and congruence for each normalized coefficient by one integer witness in a rational equality.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A226839. TrureTuring supplied the complete formal proof in the cited result at the fixed commit.",
+      "motivation": "Hanna asks whether the congruence seen through index 1024 persists at every index of his triangular-exponent exponential generating function.",
+      "statement": "In the ring $\\mathbb Q[[x]]$ of rational formal power series, define\n$$\nH(x)=\\sum_{m\\ge 1}\\frac{x^{m(m+1)/2}}{m!},\n\\qquad A(x)=\\exp(H(x)).\n$$\nWrite $a(n)=n![x^n]A(x)$. Prove that for every $n\\ge 0$, including zero, $a(n)$ is an integer congruent to $1$ modulo $3$. That is, for every $n\\in\\mathbb N$, show that there is a $k\\in\\mathbb Z$ for which the following equality holds in $\\mathbb Q$.\n$$\nn![x^n]A(x)=1+3k.\n$$",
+      "title": "Hanna’s modulo 3 conjecture for the triangular-exponent EGF (OEIS A226839)"
+    },
+    "zh": {
+      "contribution": "冻结目标逐项用一个整数见证写出有理数等式，同时表达阶乘归一化系数的整性及其模 3 余数。",
+      "credit": "猜想出自 Paul D. Hanna 的 OEIS A226839。全下标形式化证明归于 TrureTuring 固定提交中的所引声明。",
+      "motivation": "Hanna 在 OEIS 条目中记载了截至下标 1024 的检验，并追问三角数作幂次的指数生成函数是否对所有下标满足同一同余式。",
+      "statement": "在有理系数形式幂级数环 $\\mathbb Q[[x]]$ 中，定义\n$$\nH(x)=\\sum_{m\\ge 1}\\frac{x^{m(m+1)/2}}{m!},\n\\qquad A(x)=\\exp(H(x)).\n$$\n记 $a(n)=n![x^n]A(x)$。证明对所有 $n\\ge 0$（包括零），$a(n)$ 都是模 $3$ 同余于 $1$ 的整数。也就是说，对每个 $n\\in\\mathbb N$，证明存在 $k\\in\\mathbb Z$ 使得以下等式在 $\\mathbb Q$ 中成立。\n$$\nn![x^n]A(x)=1+3k.\n$$",
+      "title": "Hanna 的模 3 猜想（OEIS A226839，三角数作幂次）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111058-9304-hanna-a226839-triangular-egf-mod-three",
+  "review_scope": {
+    "boundary_cases": "The m = 0 summand is zero by definition. The n = 0 coefficient of the exponential is one, and the normalized equality there admits the witness k = 0.",
+    "correspondence": {
+      "conclusion": "For each natural index the rational factorial-normalized coefficient equals one plus three times an integer, establishing integrality and the specified congruence together.",
+      "correspondence": "PowerSeries.mk computes the inner sum coefficientwise, substitution into the rational exp series gives A, and coeff n followed by multiplication by n! gives the OEIS entry a(n).",
+      "definitions": "The source and target use the inner series with positive-index triangular powers and reciprocal m-factorials in rational formal power series. The outer series is its formal exponential.",
+      "hypotheses": "There are no parameters beyond the coefficient index. The inner series has zero constant term by its prescribed positive exponents.",
+      "reviewer": "site-review-W5Gejp9PUlzY0gDu5B32qW8HPo8C-E86f950dFo-ego",
+      "scope": "The scope is the sole A226839 FORMULA conjecture, including index zero. The linked A226838 square-exponent, modulo-six conjecture has a separate problem coordinate.",
+      "source_statement": "OEIS A226839 revision 11, FORMULA (%F), asks for a(n) congruent to one modulo three for all n at least zero. NAME, OFFSET, EXAMPLE and PROG fix the coefficient convention."
+    },
+    "dependencies": "NAME fixes H and A, OFFSET fixes the initial index, and EXAMPLE and PROG fix normalization. Mathlib supplies the rational formal power series, substitution and coefficient operations.",
+    "domains": "The series and final equality are over the rationals, with natural summation and coefficient indices and an integer witness for each coefficient index.",
+    "nonvacuity": "The inner sum has finite support at each degree and defines a specific series. The quantifier includes every natural index with no conditional premise.",
+    "preparer": "site-publication-887dee69daa87d47761eb5020506550fe0b76096",
+    "reviewer": "site-review-W5Gejp9PUlzY0gDu5B32qW8HPo8C-E86f950dFo-ego",
+    "source_sha256": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f",
+    "target_digest": "dd3800d54d63d24daacbfdf189bc82c3c28d544bb9241f10b67ff04a2e7e1768"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Revision 11, FORMULA (%F), the sole formula line. NAME (%N) defines the EGF, OFFSET (%O) starts at 0, and EXAMPLE and PROG specify factorial normalization.",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the congruence in OEIS A226839. The entry reports a check through index 1024. The TrureTuring team proved the full assertion, including integrality and index zero, in D5.S1.Recurrence.Residue.HannaA226839Congruence.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "887dee69daa87d47761eb5020506550fe0b76096",
+    "sha256": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f"
+  },
+  "source_digest": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f",
+  "sources": {
+    "README.md": {
+      "sha256": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The triangular exponent used in OEIS A226839. -/\ndef a226839Triangular (m : ℕ) : ℕ := m * (m + 1) / 2\n\n/-- The formal sum of the inner monomials with weight 1 / m! for m > 0. -/\nnoncomputable def a226839Inner : PowerSeries ℚ := PowerSeries.mk fun n =>\n  ∑ᶠ m : ℕ, if 0 < m then\n    coeff n (monomial (a226839Triangular m) (1 / (m.factorial : ℚ))) else 0\n\n/-- The formal exponential of the inner series. -/\nnoncomputable def a226839EGF : PowerSeries ℚ := (PowerSeries.exp ℚ).subst a226839Inner\n\n/-- Every factorial-normalized coefficient is an integer congruent to one modulo three. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ k : ℤ,\n    (n.factorial : ℚ) * coeff n a226839EGF = 1 + 3 * (k : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "dd3800d54d63d24daacbfdf189bc82c3c28d544bb9241f10b67ff04a2e7e1768"
+  },
+  "target_id": "proposition"
+}
