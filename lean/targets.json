@@ -24,6 +24,30 @@
           "value": "原条目记载了有限下标的检验。猜想要求由该形式指数定义的整个整数数列都落在同一个剩余类中。"
         }
       },
+      "review": {
+        "boundary_cases": "The m = 0 summand is zero by definition. The n = 0 coefficient of the exponential is one, and the normalized equality there admits the witness k = 0.",
+        "correspondence": {
+          "conclusion": "For each natural index the rational factorial-normalized coefficient equals one plus three times an integer, establishing integrality and the specified congruence together.",
+          "correspondence": "PowerSeries.mk computes the inner sum coefficientwise, substitution into the rational exp series gives A, and coeff n followed by multiplication by n! gives the OEIS entry a(n).",
+          "definitions": "The source and target use the inner series with positive-index triangular powers and reciprocal m-factorials in rational formal power series. The outer series is its formal exponential.",
+          "hypotheses": "There are no parameters beyond the coefficient index. The inner series has zero constant term by its prescribed positive exponents.",
+          "reviewer": "site-review-W5Gejp9PUlzY0gDu5B32qW8HPo8C-E86f950dFo-ego",
+          "scope": "The scope is the sole A226839 FORMULA conjecture, including index zero. The linked A226838 square-exponent, modulo-six conjecture has a separate problem coordinate.",
+          "source_statement": "OEIS A226839 revision 11, FORMULA (%F), asks for a(n) congruent to one modulo three for all n at least zero. NAME, OFFSET, EXAMPLE and PROG fix the coefficient convention."
+        },
+        "dependencies": "NAME fixes H and A, OFFSET fixes the initial index, and EXAMPLE and PROG fix normalization. Mathlib supplies the rational formal power series, substitution and coefficient operations.",
+        "domains": "The series and final equality are over the rationals, with natural summation and coefficient indices and an integer witness for each coefficient index.",
+        "evidence": {
+          "audit_sha256": "53bd445a5c1f8b208349e3a9969374005a29d15da9b967405b028acb26593861",
+          "owner_pull_request": 1,
+          "proposal_sha256": "000135faea02a572bf4605bbf970f9419f316e4f29074497ab6c65f7009250d9"
+        },
+        "nonvacuity": "The inner sum has finite support at each degree and defines a specific series. The quantifier includes every natural index with no conditional premise.",
+        "preparer": "site-publication-887dee69daa87d47761eb5020506550fe0b76096",
+        "reviewer": "site-review-W5Gejp9PUlzY0gDu5B32qW8HPo8C-E86f950dFo-ego",
+        "source_sha256": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f",
+        "target_digest": "dd3800d54d63d24daacbfdf189bc82c3c28d544bb9241f10b67ff04a2e7e1768"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "887dee69daa87d47761eb5020506550fe0b76096",
         "sha256": "930daa8b795a6272f956d3467a4a61bf90f290e3b9cb9ed310ea3c432e23c43f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd3800d54d63d24daacbfdf189bc82c3c28d544bb9241f10b67ff04a2e7e1768"
     }
   }
